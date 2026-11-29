@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import ProjectMaker from "./projectMaker.js";
-import { todoCheckedListener } from './Todo.js'
+import { todoCheckedListener, restoreTodos } from './Todo.js'
 
 // CLICKED PROJECT + BUTTON
 export function createProjectButtonClicked() {
@@ -46,7 +46,6 @@ export function createProjectButtonClicked() {
         });
 
         // CLICKS THE CREATED PROJECT
-        document.getElementById('projectsContainer').lastChild.click();
 
         // ADDS NEWLY CREATED PROJECT TO BE ABLE TO DELETE
         allProjects.forEach(e => {
@@ -67,6 +66,9 @@ export function createProjectButtonClicked() {
         });
 
         todoCheckedListener();
+        restoreTodos();
+
+        document.getElementById('projectsContainer').lastChild.click();
     });
 };
 
