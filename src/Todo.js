@@ -2,7 +2,7 @@ import { formatDistance, format, isPast } from "date-fns";
 
 
 // TAB CLICK
-export function tabSelectUpdate() {
+export function projectSelectUpdate() {
     // SELECTED AS CURRENT TAB
     if (localStorage.length != 0) {
         document.querySelector('#projectsContainer > button').classList = 'projects currentTab';
@@ -19,7 +19,7 @@ export function tabSelectUpdate() {
                 if (e !== this) e.classList.remove('currentTab');
             });
 
-            this.classList.add('currentTab');            
+            this.classList.add('currentTab');
 
             // CHANGES CURRENT TAB TITLE
             document.getElementById('currentTabTitle').textContent = this.id;
@@ -120,6 +120,44 @@ export function restoreTodos() {
                     };
                 };
 
+
+                const checkList = [];
+
+                const allTodoList = document.querySelectorAll('#todoContainer > .todo');
+
+                allTodoList.forEach(e => checkList.push(e.firstChild.firstChild)); //INPUT
+
+                checkList.forEach(e => {
+                    e.addEventListener('click', function() {                    
+                        console.log('DOES ANYTHING HAPPEN AT ALL??');
+
+                        const currentTab = document.querySelector('.currentTab');
+
+                        const restoredDataString = localStorage.getItem(currentTab.id).split("+");
+                        const todoList = restoredDataString[0].split(",");
+                        const descriptionList = restoredDataString[1].split(",");
+                        const priorityList = restoredDataString[2].split(",");
+                        const dueDateList = restoredDataString[3].split(",");
+                        let checkedList = restoredDataString[4].split(",");
+
+                        // IF INPUT IS CHECKED
+                        if (checkedList[todoList.indexOf(e.parentNode.querySelector('p').textContent)] == 'false') {
+                            checkedList.splice(todoList.indexOf(e.parentNode.querySelector('p').textContent), 1, 'true');
+                            e.parentNode.querySelector('p').style.textDecoration = 'line-through';
+                            e.parentNode.querySelector('p').style.opacity = '30%';
+                        } else {
+                            checkedList.splice(todoList.indexOf(e.parentNode.querySelector('p').textContent), 1, 'false');
+                            e.parentNode.querySelector('p').style.textDecoration = 'none';
+                            e.parentNode.querySelector('p').style.opacity = '100%';
+                        };
+
+                        const dataString = (todoList) + "+" + (descriptionList) + "+" + (priorityList) + "+" + (dueDateList) + "+" + (checkedList) + "+" + (todoList.length);
+                        localStorage.setItem(currentTab.id, [dataString]);
+                    });
+                });
+
+
+
             } else {
                 // REMOVES THE PREVIOUS TODOS
                 document.querySelectorAll('#todoContainer > .todo').forEach(e => e.remove());
@@ -137,15 +175,10 @@ export function todoCheckedListener() {
     const checkList = [];
     const todoList = document.querySelectorAll('#todoContainer > .todo');
 
-    todoList.forEach(e => {
-        checkList.push(e.firstChild.firstChild);
-    });
+    todoList.forEach(e => checkList.push(e.firstChild.firstChild));
 
     checkList.forEach(e => {
-        e.addEventListener('click', function() {
-            
-            console.log('clicked');
-            
+        e.addEventListener('click', function() {                        
             const currentTab = document.getElementsByClassName('currentTab')[0];
 
             const restoredDataString = localStorage.getItem(currentTab.id).split("+");
