@@ -121,6 +121,7 @@ export function restoreTodos() {
                 };
 
 
+                // projectSelectUpdate()
                 const checkList = [];
 
                 const allTodoList = document.querySelectorAll('#todoContainer > .todo');
