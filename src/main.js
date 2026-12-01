@@ -1,7 +1,7 @@
 // IMPORT
 import "./styles.css";
 import { createProjectButtonClicked, deleteProjectButton, restoreProjects } from "./Project.js"
-import { todoCheckedListener, projectSelectUpdate, restoreTodos } from './Todo.js'
+import { todoCheckedListener, todoDeleteButtonListener, projectSelectUpdate, restoreTodos } from './Todo.js'
 import { addNoteClicked, formAddButtonClicked, cancelButtonClicked } from "./form.js"
 
 
@@ -21,6 +21,9 @@ restoreTodos();
 
 
 deleteProjectButton();
+
+
+todoDeleteButtonListener();
 
 
 // FORM

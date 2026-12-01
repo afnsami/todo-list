@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import TodoMaker from "./TodoMaker.js";
-import { todoCheckedListener } from './Todo.js'
+import { todoCheckedListener, todoDeleteButtonListener } from './Todo.js'
 
 // CLICKED TODO + BUTTON
 function addNoteClicked() {
@@ -42,6 +42,7 @@ function formAddButtonClicked() {
 
         // NEW TODO IS AVAILABLE TO BE CHECKED
         todoCheckedListener();
+        todoDeleteButtonListener();
     });
 };
 

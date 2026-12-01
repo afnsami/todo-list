@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import ProjectMaker from "./projectMaker.js";
-import { todoCheckedListener, restoreTodos } from './Todo.js'
+import { todoCheckedListener, todoDeleteButtonListener, restoreTodos } from './Todo.js'
 
 // CLICKED PROJECT + BUTTON
 export function createProjectButtonClicked() {
@@ -67,6 +67,7 @@ export function createProjectButtonClicked() {
 
         todoCheckedListener();
         restoreTodos();
+        todoDeleteButtonListener();
 
         document.getElementById('projectsContainer').lastChild.click();
     });

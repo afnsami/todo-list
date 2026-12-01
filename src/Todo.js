@@ -130,8 +130,6 @@ export function restoreTodos() {
 
                 checkList.forEach(e => {
                     e.addEventListener('click', function() {                    
-                        console.log('DOES ANYTHING HAPPEN AT ALL??');
-
                         const currentTab = document.querySelector('.currentTab');
 
                         const restoredDataString = localStorage.getItem(currentTab.id).split("+");
@@ -189,15 +187,51 @@ export function todoCheckedListener() {
             const dueDateList = restoredDataString[3].split(",");
             let checkedList = restoredDataString[4].split(",");
 
+            const index = todoList.indexOf(e.parentNode.querySelector('p').textContent);
+
             if (checkedList[todoList.indexOf(e.parentNode.querySelector('p').textContent)] == 'false') {
-                checkedList.splice(todoList.indexOf(e.parentNode.querySelector('p').textContent), 1, 'true');
+                checkedList.splice(index, 1, 'true');
                 e.parentNode.querySelector('p').style.textDecoration = 'line-through';
                 e.parentNode.querySelector('p').style.opacity = '30%';
             } else {
-                checkedList.splice(todoList.indexOf(e.parentNode.querySelector('p').textContent), 1, 'false');
+                checkedList.splice(index, 1, 'false');
                 e.parentNode.querySelector('p').style.textDecoration = 'none';
                 e.parentNode.querySelector('p').style.opacity = '100%';
             };
+
+            const dataString = (todoList) + "+" + (descriptionList) + "+" + (priorityList) + "+" + (dueDateList) + "+" + (checkedList) + "+" + (todoList.length);
+            localStorage.setItem(currentTab.id, [dataString]);
+        });
+    });
+};
+
+
+// TODO DELETE
+export function todoDeleteButtonListener() {
+    const updatedTodoList = [];
+    const todoList = document.querySelectorAll('#todoContainer > .todo');
+
+    todoList.forEach(e => updatedTodoList.push(e.lastChild.lastChild));
+
+    updatedTodoList.forEach(e => {
+        e.addEventListener('click', function() {            
+            const currentTab = document.getElementsByClassName('currentTab')[0];
+
+            const restoredDataString = localStorage.getItem(currentTab.id).split("+");
+            let todoList = restoredDataString[0].split(",");
+            const descriptionList = restoredDataString[1].split(",");
+            const priorityList = restoredDataString[2].split(",");
+            const dueDateList = restoredDataString[3].split(",");
+            const checkedList = restoredDataString[4].split(",");
+
+            const index = todoList.indexOf(e.parentNode.parentNode.querySelector('p').textContent); // INDEX
+
+            e.parentNode.parentNode.remove();
+            todoList.splice(index, 1);
+            descriptionList.splice(index, 1);
+            priorityList.splice(index, 1);
+            dueDateList.splice(index, 1);
+            checkedList.splice(index, 1);
 
             const dataString = (todoList) + "+" + (descriptionList) + "+" + (priorityList) + "+" + (dueDateList) + "+" + (checkedList) + "+" + (todoList.length);
             localStorage.setItem(currentTab.id, [dataString]);
