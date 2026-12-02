@@ -1,5 +1,6 @@
 import { formatDistance, format } from "date-fns";
 
+
 class TodoMaker {
     constructor(title, description, priority, dueDate) {
         this.title = title;
@@ -115,5 +116,6 @@ class TodoMaker {
         };
     };
 };
+
 
 export default TodoMaker;
