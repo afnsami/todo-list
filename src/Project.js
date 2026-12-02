@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import ProjectMaker from "./projectMaker.js";
-import { todoCheckedListener, todoDeleteButtonListener, restoreTodos } from './Todo.js'
+import { todoCheckedListener, todoDeleteButtonListener, restoreTodos } from './Todo.js';
 
 // CLICKED PROJECT + BUTTON
 export function createProjectButtonClicked() {
@@ -45,7 +45,6 @@ export function createProjectButtonClicked() {
             }, false);
         });
 
-        // CLICKS THE CREATED PROJECT
 
         // ADDS NEWLY CREATED PROJECT TO BE ABLE TO DELETE
         allProjects.forEach(e => {
@@ -66,9 +65,11 @@ export function createProjectButtonClicked() {
         });
 
         todoCheckedListener();
-        restoreTodos();
         todoDeleteButtonListener();
+        restoreTodos();
+        
 
+        // CLICKS THE CREATED PROJECT
         document.getElementById('projectsContainer').lastChild.click();
     });
 };
@@ -76,7 +77,7 @@ export function createProjectButtonClicked() {
 // WHEN PROJECT DELETE BUTTON IS CLICKED
 export function deleteProjectButton() {
     document.querySelectorAll('#projectsContainer > button').forEach(e => {
-        e.lastChild.addEventListener('click', function() {
+        e.lastChild.lastChild.addEventListener('click', function() {
             e.remove();
             localStorage.removeItem(e.id);
 
