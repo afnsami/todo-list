@@ -15,6 +15,7 @@ export function projectSelectUpdate() {
 
     allProjects.forEach.call(allProjects, e => {
         e.addEventListener('click', function() {
+            console.log('click');
             [].forEach.call(allProjects, e => {
                 if (e !== this) e.classList.remove('currentTab');
             });
@@ -123,7 +124,6 @@ export function restoreTodos() {
 
                 // projectSelectUpdate()
                 const checkList = [];
-
                 const allTodoList = document.querySelectorAll('#todoContainer > .todo');
 
                 allTodoList.forEach(e => checkList.push(e.firstChild.firstChild)); //INPUT
@@ -155,6 +155,46 @@ export function restoreTodos() {
                     });
                 });
 
+
+                // todoCheckedListener()
+                const updatedTodoList = [];
+                const newtodoList = document.querySelectorAll('#todoContainer > .todo');
+
+                newtodoList.forEach(e => updatedTodoList.push(e.lastChild.lastChild));
+
+                updatedTodoList.forEach(e => {
+                    e.addEventListener('click', function() {
+                        const currentTab = document.getElementsByClassName('currentTab')[0];
+
+                        const restoredDataString = localStorage.getItem(currentTab.id).split("+");
+                        let todoList = restoredDataString[0].split(",");
+                        const descriptionList = restoredDataString[1].split(",");
+                        const priorityList = restoredDataString[2].split(",");
+                        const dueDateList = restoredDataString[3].split(",");
+                        const checkedList = restoredDataString[4].split(",");
+
+                        const index = todoList.indexOf(e.parentNode.parentNode.querySelector('p').textContent); // INDEX
+                        console.log('which index is being deleted: ' + index);
+
+                        e.parentNode.parentNode.remove();
+
+                        console.log('old: ' + todoList);
+
+                        todoList.splice(index, 1);
+
+                        console.log('updated: ' + todoList);
+
+                        descriptionList.splice(index, 1);
+                        priorityList.splice(index, 1);
+                        dueDateList.splice(index, 1);
+                        checkedList.splice(index, 1);
+
+                        const dataString = (todoList) + "+" + (descriptionList) + "+" + (priorityList) + "+" + (dueDateList) + "+" + (checkedList) + "+" + (todoList.length);
+                        localStorage.setItem(currentTab.id, [dataString]);
+
+                        document.getElementById(document.getElementsByClassName('currentTab')[0].id).querySelector('#todoNumber').textContent = todoList.length;
+                    });
+                });
 
 
             } else {
@@ -206,7 +246,7 @@ export function todoCheckedListener() {
 };
 
 
-// TODO DELETE
+// TODO DELETE BUTTON
 export function todoDeleteButtonListener() {
     const updatedTodoList = [];
     const todoList = document.querySelectorAll('#todoContainer > .todo');
@@ -214,7 +254,7 @@ export function todoDeleteButtonListener() {
     todoList.forEach(e => updatedTodoList.push(e.lastChild.lastChild));
 
     updatedTodoList.forEach(e => {
-        e.addEventListener('click', function() {            
+        e.addEventListener('click', function() {
             const currentTab = document.getElementsByClassName('currentTab')[0];
 
             const restoredDataString = localStorage.getItem(currentTab.id).split("+");
@@ -225,9 +265,16 @@ export function todoDeleteButtonListener() {
             const checkedList = restoredDataString[4].split(",");
 
             const index = todoList.indexOf(e.parentNode.parentNode.querySelector('p').textContent); // INDEX
+            console.log('which index is being deleted: ' + index);
 
             e.parentNode.parentNode.remove();
+
+            console.log('old: ' + todoList);
+
             todoList.splice(index, 1);
+
+            console.log('updated: ' + todoList);
+
             descriptionList.splice(index, 1);
             priorityList.splice(index, 1);
             dueDateList.splice(index, 1);
@@ -235,6 +282,8 @@ export function todoDeleteButtonListener() {
 
             const dataString = (todoList) + "+" + (descriptionList) + "+" + (priorityList) + "+" + (dueDateList) + "+" + (checkedList) + "+" + (todoList.length);
             localStorage.setItem(currentTab.id, [dataString]);
+
+            document.getElementById(document.getElementsByClassName('currentTab')[0].id).querySelector('#todoNumber').textContent = todoList.length;
         });
     });
 };
