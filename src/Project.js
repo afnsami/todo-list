@@ -48,7 +48,7 @@ export function createProjectButtonClicked() {
 
         // ADDS NEWLY CREATED PROJECT TO BE ABLE TO DELETE
         allProjects.forEach(e => {
-            e.lastChild.addEventListener('click', function() {
+            e.lastChild.lastChild.addEventListener('click', function() {
                 e.remove();
                 localStorage.removeItem(e.id);
 
