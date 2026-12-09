@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ToDo List</title>
+    <script defer src="main.js"></script></head>
+
+    <body>
+        <!-- SIDEBAR -->
+        <div id="sidebar">
+            <div class="titleDiv">
+                <h2>Dashboard</h2>
+                <p>Projects</p>
+            </div>
+            <div id="projectsContainer">
+            </div>
+            <button id="createProjectButton">+</button>
+        </div>
+
+        <!-- NOTES -->
+        <div id="main">
+            <div id="todoContainer">
+                <!-- PROJECT TITLE -->
+                <div id="headerSectionContainer">
+                    <h2 id="currentTabTitle"></h2>
+                    <button id="addNote">+</button>
+                </div>
+
+                <!-- INPUT POPUP -->
+                <div id="popupOverlay" class="overlayContainer">
+                    <div class="popup-box">
+                        <form action="" id="form" class="form-container">
+
+                            <div id="cancelButtonContainer">
+                                <div></div>
+                                <button type="button" id="cancelButton"></button>
+                            </div>
+
+                            <div class="inputContainer">
+                                <label for="title" class="inputInfo">Title</label>
+                                <input type="text" name="" id="title" maxlength="26" required>
+                            </div>
+
+                            <div class="inputContainer">
+                                <label for="description" class="inputInfo">Description</label>
+                                <textarea name="" id="description" maxlength="50" required></textarea>
+                            </div>
+
+                            <div class="inputContainer">
+                                <label for="dueDate" class="inputInfo">Due Date</label>
+                                <input type="date" name="" id="dueDate" required>
+                            </div>
+
+                            <div class="inputContainer">
+                                <label for="dueDate" class="inputInfo">Priority</label>
+                                <div id="radioButtonContainer">
+                                    <input type="radio" name="priority" id="High" required>
+                                    <label for="radio1">High</label>
+                                    <input type="radio" name="priority" id="Medium" required>
+                                    <label for="radio2">Medium</label>
+                                    <input type="radio" name="priority" id="Low" required>
+                                    <label for="radio3">Low</label>
+                                </div>
+                            </div>
+
+                            <div class="inputContainer">
+                                <button type="submit" id="confirmButton">Add</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
